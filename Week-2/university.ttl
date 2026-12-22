@@ -1,0 +1,67 @@
+@prefix ex: <http://example.org/university#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Classes
+ex:Person a rdfs:Class .
+ex:Student a rdfs:Class .
+ex:Professor a rdfs:Class .
+ex:Course a rdfs:Class .
+ex:Faculty a rdfs:Class .
+ex:Department a rdfs:Class .
+ex:Exam a rdfs:Class .
+
+# Class Hierarchy
+ex:Student rdfs:subClassOf ex:Person .
+ex:Professor rdfs:subClassOf ex:Person .
+
+# Properties
+ex:hasName a rdf:Property ;
+    rdfs:domain ex:Person ;
+    rdfs:range xsd:string .
+
+ex:enrolledIn a rdf:Property ;
+    rdfs:domain ex:Student ;
+    rdfs:range ex:Course .
+
+ex:teaches a rdf:Property ;
+    rdfs:domain ex:Professor ;
+    rdfs:range ex:Course .
+
+ex:belongsToDepartment a rdf:Property ;
+    rdfs:domain ex:Course ;
+    rdfs:range ex:Department .
+
+ex:belongsToFaculty a rdf:Property ;
+    rdfs:domain ex:Department ;
+    rdfs:range ex:Faculty .
+
+ex:hasExam a rdf:Property ;
+    rdfs:domain ex:Course ;
+    rdfs:range ex:Exam .
+
+ex:hasExamDate a rdf:Property ;
+    rdfs:domain ex:Exam ;
+    rdfs:range xsd:date .
+
+# RDF Triples
+ex:Student1 a ex:Student ;
+    ex:hasName "Ardi" ;
+    ex:enrolledIn ex:SemanticWeb .
+
+ex:Professor1 a ex:Professor ;
+    ex:hasName "Blerim" ;
+    ex:teaches ex:SemanticWeb .
+
+ex:SemanticWeb a ex:Course ;
+    ex:belongsToDepartment ex:CSDepartment ;
+    ex:hasExam ex:Exam1 .
+
+ex:CSDepartment a ex:Department ;
+    ex:belongsToFaculty ex:CSFaculty .
+
+ex:CSFaculty a ex:Faculty .
+
+ex:Exam1 a ex:Exam ;
+    ex:hasExamDate "2027-01-20"^^xsd:date .
